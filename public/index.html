@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Applicationt</title>
+</head>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.7/axios.min.js"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+
+
+<body>
+    <div id="signup-container" style="display: none">
+        <input type="text" placeholder="Username" id="signup-username" required>
+        <input type="password" placeholder="Password" id="signup-password" required>
+        <button onclick="signup()">Sign Up</button>
+
+        <button onclick="moveToSignin()">Already have an account? Sign In</button>
+    </div>
+
+    <div id="signin-container" style="display: block">
+        <input type="text" placeholder="Username" id="signin-username" required>
+        <input type="password" placeholder="Password" id="signin-password" required>
+        <button onclick="signin()">Sign In</button>
+
+        <button onclick="moveToSignup()">Don't have an account? Sign Up</button>
+    </div>
+
+    <div id="todos-container" style="display: none">
+        <div>
+            <h1>To-Do-List</h1>
+            <button id="logout-btn" onclick="logout()">Logout</button>
+        </div>
+        <div id="todos-input-container">
+            <input type="text" id="input" placeholder="Add a new task...">
+            <button onclick="addTodo()">Add</button>
+        </div>
+
+        <div id="todos-list"></div>
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
