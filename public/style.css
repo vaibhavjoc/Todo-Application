@@ -77,14 +77,14 @@ body {
   margin-left: 40px;
 }
 
-.todos-input-container {
+#todos-input-container {
   display: flex;
   justify-content: space-between;
   margin-bottom: 20px;
   width: 100%;
 }
 
-.todos-input-container input[type="text"] {
+#todos-input-container input[type="text"] {
   width: 100%;
   padding: 6px 10px;
   border: 1px solid #ccc;
@@ -92,12 +92,12 @@ body {
   font-size: 16px;
 }
 
-.todos-input-container input[type="text"]:focus {
+#todos-input-container input[type="text"]:focus {
   outline: none;
   border-color: #007bff;
 }
 
-.todos-input-container button {
+#todos-input-container button {
   padding: 0px 30px;
   margin-left: 20px;
 }
