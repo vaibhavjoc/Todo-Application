@@ -137,15 +137,16 @@ async function addTodo() {
     }
 }
 
-async function updateTodo() {
-    
-    try{
-        const response = await axios.put(`http://localhost:3000/todos/${id}`,
+async function updateTodo(id, newTitle) {
+ 
+    try {
+        await axios.put(
+            `http://localhost:3000/todos/${id}`,
             { title: newTitle },
             {
-                headers: {token: localStorage.getItem("token")}
+                headers: { token: localStorage.getItem("token")},
             }
-        )
+        );
 
         getTodos();
     } catch (error) {

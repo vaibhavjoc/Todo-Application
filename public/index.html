@@ -15,14 +15,18 @@
 
 <body>
     <div id="signup-container" style="display: none">
+        <h1 class="heading">Sign Up</h1>
+        <br>
         <input type="text" placeholder="Username" id="signup-username" required>
         <input type="password" placeholder="Password" id="signup-password" required>
-        <button onclick="signup()">Sign Up</button>
+        <button onclick="signup()">Register</button>
 
         <button onclick="moveToSignin()">Already have an account? Sign In</button>
     </div>
 
     <div id="signin-container" style="display: block">
+        <h1 class="heading">Sign In</h1>
+        <br>
         <input type="text" placeholder="Username" id="signin-username" required>
         <input type="password" placeholder="Password" id="signin-password" required>
         <button onclick="signin()">Sign In</button>

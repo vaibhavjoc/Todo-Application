@@ -2,7 +2,7 @@ import express from 'express';
 const app = express();
 
 import jwt from 'jsonwebtoken';
-const JWT_SECRET = "randomEventAdventure"
+const JWT_SECRET = "randomEventAdventure";
 
 import { fileURLToPath } from 'url';
 import { dirname } from 'path';
@@ -115,7 +115,7 @@ app.post("/todos", auth, (req, res) => {
     nextTodoId++;
 
     const newTodo = {
-        id: "todo" + nextTodoId,
+        id: nextTodoId,
         username: currentUser,
         title,
     }
@@ -142,13 +142,14 @@ app.delete("/todos/:id", auth, (req, res) => {
 })
 
 app.put("/todos/:id", auth, (req, res) => {
-    const { id } = req.params;
 
-    const currentUser = req.username;
+    const { id } = req.params;
 
     const { title } = req.body;
 
-    const todo = todos.findIndex((todo) => todo.id === id && todo.username === currentUser);
+    const currentUser = req.username;
+
+    const todo = todos.find((todo) => todo.id === parseInt(id) && todo.username === currentUser);
 
     if (!todo) {
         return res.json({ message: "To-Do not found." });
@@ -161,6 +162,6 @@ app.put("/todos/:id", auth, (req, res) => {
     todo.title = title;
 
     res.json({ message: "To-Do updated successfully!", todo });
-})
+});
 
 app.listen(3000);
