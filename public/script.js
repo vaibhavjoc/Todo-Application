@@ -137,6 +137,22 @@ async function addTodo() {
     }
 }
 
+async function updateTodo() {
+    
+    try{
+        const response = await axios.put(`http://localhost:3000/todos/${id}`,
+            { title: newTitle },
+            {
+                headers: {token: localStorage.getItem("token")}
+            }
+        )
+
+        getTodos();
+    } catch (error) {
+        console.error("Error while updating a To-Do item:", error);
+    }
+}
+
 async function deleteTodo(id) {
 
     try {

@@ -133,12 +133,34 @@ app.delete("/todos/:id", auth, (req, res) => {
     const todoIndex = todos.findIndex((todo) => todo.id === id && todo.username === currentUser);
 
     if (todoIndex === -1) {
-        return res.json({ message: "To-Do not found."});
+        return res.json({ message: "To-Do not found." });
     }
 
     todos.splice(todoIndex, 1);
 
     res.json({ message: "To-Do deleted successfully!" });
+})
+
+app.put("/todos/:id", auth, (req, res) => {
+    const { id } = req.params;
+
+    const currentUser = req.username;
+
+    const { title } = req.body;
+
+    const todo = todos.findIndex((todo) => todo.id === id && todo.username === currentUser);
+
+    if (!todo) {
+        return res.json({ message: "To-Do not found." });
+    }
+
+    if (!title) {
+        return res.json({ message: "To-Do title cannot be empty." });
+    }
+
+    todo.title = title;
+
+    res.json({ message: "To-Do updated successfully!", todo });
 })
 
 app.listen(3000);
