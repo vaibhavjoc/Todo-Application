@@ -5,6 +5,6 @@
 
 <br>
 
-<img src="/Assets/ScreenshotSignUp.png" style="max-width: 30%" alt="SignUp Page" >
-<img src="/Assets/ScreenshotSignIn.png" style="max-width: 30%" alt="SignIn Page" >
+<img src="/Assets/ScreenshotSignUp.png" style="width: 45%" alt="SignUp Page" >
+<img src="/Assets/ScreenshotSignIn.png" style="width: 45%" alt="SignIn Page" >
 <img src="/Assets/todoApp.png" style="width: 60%" alt="todoPage" >
